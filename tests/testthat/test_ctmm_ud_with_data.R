@@ -13,6 +13,11 @@ test_that("analyze one-item-result", {
   expect_equal(actual$animals_total_number, 2)
 })
 
+test_that("uds report the range type", {
+  actual <- analyze(rds = test.data)
+  expect_equal(unname(actual$uds), c("range", "range"))
+})
+
 test_that("proj", {
   actual <- analyze(rds = test.data)
   expect_true(all(substring(actual$projection, 1, 5) == "+proj"))

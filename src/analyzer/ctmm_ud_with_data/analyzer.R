@@ -33,7 +33,7 @@ analyze <- function(rds) {
       tz <- map_chr(rds$data, ~ slot(.x, "info")$timezone) |> unname()
       prj <- map_chr(rds$data, ~ slot(.x, "info")$projection) |> unname()
       model <- map_chr(rds$model, ~ summary(.x)$name)
-      uds <- map_chr(rds$uds, ~ attr(summary(.x), "class"))
+      uds <- map_chr(rds$uds, ~ slot(.x, "type"))
     }
     
     root <- mapCtmmModelWithUDOutput(
