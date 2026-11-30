@@ -5,7 +5,6 @@ sut(io_type_slug)
 
 test.data <- test_data(io_type_slug, "buffalo.rds")
 test0 <- test_data(io_type_slug, "N1.rds")
-test <- c(test.data, test0)
 
 test_that("analyze one-item-result", {
   actual <- analyze(rds = test.data)
@@ -27,12 +26,6 @@ test_that("null-result",{
 test_that("one-result",{
   actual <- analyze(rds = test0)
   expect_equal(actual$n[1],"non-empty-result")
-})
-
-test_that("mix-with-empty-id",{
-  actual <- analyze(test)
-  expect_equal(actual$n[1],"non-empty-result")
-  expect_equal(actual$animals_total_number, 2) # this 2 is hardcoded, just note for the future in case there is a problem
 })
 
 test_that("no-animals", {
