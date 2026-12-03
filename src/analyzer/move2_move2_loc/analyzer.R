@@ -85,7 +85,7 @@ analyze <- function(rds) {
         } else if ("sensor.type" %in% names(track_data)) {
           unique_sensor_types <- as.character(unique(track_data$sensor.type))
         } else if ("sensor.type.id" %in% rds_clean_names) {
-          unique_sensor_types <- as.character(sensorinfo$name[which(sensorinfo$id==unique(as.data.frame(rds)[, rds_clean_names=="sensor.type.id"]))])
+          unique_sensor_types <- as.character(sensorinfo$name[sensorinfo$id %in% unique(as.data.frame(rds)[, rds_clean_names=="sensor.type.id"])])
         } else {
           unique_sensor_types <- "no sensor type data found"
         }
