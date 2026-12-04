@@ -1,6 +1,6 @@
-R CTMM OD with Data and Model
+R CTMM Occurrence Distribution (OD) with Data and Model
 
-This IO type represents the occurrence distribution (OD) output from the
+This IO type represents the occurrence distribution output from the
 ctmm package in R. This IO type consists of a named list with three elements,
 in this order:
 
@@ -12,15 +12,21 @@ in this order:
 The element names are required, because the cargo agent reads the elements by
 name.
 
-In ctmm, occurrence distributions are `UD` objects with the same structure as
-the utilization distributions used with the CTMM UD with Data IO type. They are
-distinguished in R by their `@type` slot, which contains `"occurrence"` for
-occurrence distributions and `"range"` for utilization distributions based on
-aKDE. Despite their similar structure, the two have distinct biological
-interpretations and cannot be substituted for one another. (The ctmm package
-itself fails when applying certain functions to occurrence distributions,
-even if they work on aKDE-based utilization distributions.) Apps that take this
-IO type as input must be able to handle occurrence distributions.
+Occurrence distributions are a type of utilization distribution. In ctmm,
+occurrence distributions are `UD` objects with a `@type` value of
+`"occurrence"` and are produced by Kriging.
+
+These are not to be confused with range distributions, which are represented
+by the **CTMM Range Distribution (RD) with Data and Model** IO type. Range
+distributions are a different kind of utilization distribution, but have a
+distinct biological interpretation from occurrence distributions. The two
+cannot be substituted for one another. (The ctmm package itself fails when
+applying certain functions to occurrence distributions, even if they work on
+range distributions.)
+
+Apps that take the **CTMM Occurrence Distribution (OD) with Data and Model** IO
+type as input must be able to handle occurrence distributions as produced by
+Kriging.
 
 Reference to ctmm package: https://ctmm-initiative.github.io/ctmm/reference/index.html
 

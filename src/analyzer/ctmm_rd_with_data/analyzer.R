@@ -4,7 +4,7 @@ library(logger)
 
 # `rds` is a list with three elements:
 # 1. `model`: a list of fitted ctmm models
-# 2. `uds`: a list of ctmm utilization distributions (UD objects, e.g. with
+# 2. `uds`: a list of ctmm range distributions (UD objects with
 #    @type "range" from akde())
 # 3. `data`: a list of telemetry objects
 analyze <- function(rds) {
@@ -14,11 +14,11 @@ analyze <- function(rds) {
     if (is.null(rds) || length(rds$data) == 0) {
       log_debug("Analyzing for N = 0")
 
-      root <- mapCtmmUDWithDataOutput(n = "empty-result")
+      root <- mapCtmmRDWithDataOutput(n = "empty-result")
     } else {
       log_debug("Analyzing for N >= 1")
 
-      root <- mapCtmmUDWithDataOutput(
+      root <- mapCtmmRDWithDataOutput(
         n = "non-empty-result",
         animals_total_number = length(rds$data),
         animal_names = unname(map_chr(rds$data, ~ slot(.x, "info")$identity)),
@@ -39,7 +39,7 @@ analyze <- function(rds) {
   return(root)
 }
 
-mapCtmmUDWithDataOutput <- function(n,
+mapCtmmRDWithDataOutput <- function(n,
                                     animal_names = NA,
                                     animals_total_number = NA,
                                     timezone = NA,
