@@ -14,11 +14,11 @@ analyze <- function(rds) {
     if (is.null(rds) || length(rds$data) == 0) {
       log_debug("Analyzing for N = 0")
 
-      root <- mapCtmmODWithDataOutput(n = "empty-result")
+      root <- mapCtmmOccDistOutput(n = "empty-result")
     } else {
       log_debug("Analyzing for N >= 1")
 
-      root <- mapCtmmODWithDataOutput(
+      root <- mapCtmmOccDistOutput(
         n = "non-empty-result",
         animals_total_number = length(rds$data),
         animal_names = unname(map_chr(rds$data, ~ slot(.x, "info")$identity)),
@@ -39,7 +39,7 @@ analyze <- function(rds) {
   return(root)
 }
 
-mapCtmmODWithDataOutput <- function(n,
+mapCtmmOccDistOutput <- function(n,
                                     animal_names = NA,
                                     animals_total_number = NA,
                                     timezone = NA,

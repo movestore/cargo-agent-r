@@ -13,7 +13,8 @@ The element names are required, because the cargo agent reads the elements by
 name.
 
 In ctmm, utilization distributions are `UD` objects with the same structure as
-the occurrence distributions used with the CTMM OD with Data IO type. They are
+the occurrence distributions used with the R CTMM Occurrence Distribution
+(`ctmm-occ-dist`) IO type. They are
 distinguished in R by their `@type` slot, which contains `"range"` for
 utilization distributions based on aKDE and `"occurrence"` for occurrence
 distributions produced by Kriging. Despite their similar structure, the two have

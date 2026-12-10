@@ -1,6 +1,8 @@
-R CTMM OD with Data and Model
+R CTMM Occurrence Distribution
 
-This IO type represents the occurrence distribution (OD) output from the
+MoveApps name: `ctmm-occ-dist`
+
+This IO type represents the occurrence distribution output from the
 ctmm package in R. This IO type consists of a named list with three elements,
 in this order:
 
