@@ -14,15 +14,21 @@ in this order:
 The element names are required, because the cargo agent reads the elements by
 name.
 
-In ctmm, occurrence distributions are `UD` objects with the same structure as
-the utilization distributions used with the CTMM UD with Data IO type. They are
-distinguished in R by their `@type` slot, which contains `"occurrence"` for
-occurrence distributions and `"range"` for utilization distributions based on
-aKDE. Despite their similar structure, the two have distinct biological
-interpretations and cannot be substituted for one another. (The ctmm package
-itself fails when applying certain functions to occurrence distributions,
-even if they work on aKDE-based utilization distributions.) Apps that take this
-IO type as input must be able to handle occurrence distributions.
+Occurrence distributions are a type of utilization distribution. In ctmm,
+occurrence distributions are `UD` objects with a `@type` value of
+`"occurrence"` and are produced by Kriging.
+
+These are not to be confused with range distributions, which are represented
+by the **R CTMM Range Distribution** (`ctmm-range-dist`) IO type. Range
+distributions are a different kind of utilization distribution, but have a
+distinct biological interpretation from occurrence distributions. The two
+cannot be substituted for one another. (The ctmm package itself fails when
+applying certain functions to occurrence distributions, even if they work on
+range distributions.)
+
+Apps that take the **R CTMM Occurrence Distribution** (`ctmm-occ-dist`) IO
+type as input must be able to handle occurrence distributions as produced by
+Kriging.
 
 Reference to ctmm package: https://ctmm-initiative.github.io/ctmm/reference/index.html
 
