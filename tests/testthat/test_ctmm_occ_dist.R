@@ -1,6 +1,6 @@
 library(testthat)
 
-io_type_slug = "ctmm_od_with_data"
+io_type_slug = "ctmm_occ_dist"
 sut(io_type_slug)
 
 test.data <- test_data(io_type_slug, "buffalo.rds")
