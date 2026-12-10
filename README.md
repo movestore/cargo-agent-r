@@ -9,8 +9,8 @@ When a new IO type is requested for MoveApps for the first time, the person subm
 ### 1. Prepare your new MoveApps IO type
 
 1. What is a good **title** for the IO type?
-Provide a sensible label for the IO type that you request. Please follow our convention to include the package name and class name like `move::moveStack` or `ctmm::telemetry.list`. This title is intended for MoveApps users.
-1. What is a good **slug** for the IO type? Your IO type must be referenced in a file-path-save way. For example a slug for the label `ctmm::telemetry.list` could be `ctmm_telementry_list`. This slug is intended for other App developers and MoveApps-intern file paths.
+Provide a sensible label for the IO type that you request. Please follow our convention: start with the package name, then a short description of the content, all in lowercase and separated by hyphens, like `ctmm-telemetry-list`. This title is intended for MoveApps users.
+1. What is a good **slug** for the IO type? Your IO type must be referenced in a file-path-save way. By convention, the slug is the label with hyphens replaced by underscores. For example, the slug for the label `ctmm-telemetry-list` is `ctmm_telemetry_list`. This slug is intended for other App developers and MoveApps-intern file paths.
 1. What is the **file-extension** of this IO type?
 Provide the extension of the file by which the new IO type can be transferred to the user during download. This file-extension is intended for MoveAppy users. In R, the recommended file extension is rds.
 
