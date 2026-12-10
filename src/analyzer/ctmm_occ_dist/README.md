@@ -9,7 +9,7 @@ in this order:
 1. `model`: a list with a fitted ctmm model for each animal.
 2. `uds`: a list with a ctmm occurrence distribution for each animal.
 3. `data`: a list of ctmm telemetry objects, one for each animal (see also the
-   IO type ctmm telemetry list).
+   R CTMM Telemetry List IO type, `ctmm-telemetry-list`).
 
 The element names are required, because the cargo agent reads the elements by
 name.

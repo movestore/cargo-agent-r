@@ -5,7 +5,7 @@ library(logger)
 # mv <- readRDS("input4_goat.rds") #input2_geese.rds
 # rds <- as.telemetry(mv)
 
-# rds is a telemetry.list 
+# rds is a list of ctmm::telemetry objects (ctmm-telemetry-list IO type)
 analyze <- function(rds) {
   root <- NA
   
