@@ -1,5 +1,11 @@
 R CTMM UD with Data and Model
 
+**Deprecated.** This IO type is replaced by two separate IO types: the
+**R CTMM Range Distribution** (`ctmm-range-dist`) IO type for range
+distributions from AKDE, and the **R CTMM Occurrence Distribution**
+(`ctmm-occ-dist`) IO type for occurrence distributions from Kriging. New Apps
+should use one of those instead.
+
 This IO type represents the utilization distribution (UD) output from the
 ctmm package in R. This IO type consists of a named list with three elements,
 in this order:
