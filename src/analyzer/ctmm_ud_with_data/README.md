@@ -1,5 +1,7 @@
 R CTMM UD with Data and Model
 
+MoveApps name: `ctmm-ud-with-data`
+
 **Deprecated.** This IO type is replaced by two separate IO types: the
 **R CTMM Range Distribution** (`ctmm-range-dist`) IO type for range
 distributions from AKDE, and the **R CTMM Occurrence Distribution**
